@@ -1,0 +1,2081 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Educational Tour Portfolio - BSIT Student</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #1f2937;
+            background: #ffffff;
+        }
+
+        /* Navigation Styles */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            background: #ffffff;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+        }
+
+        .nav-logo {
+            font-weight: 600;
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: none;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: #374151;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #2563eb;
+        }
+
+        .mobile-menu-btn {
+            display: block;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.5rem;
+            color: #374151;
+        }
+
+        .mobile-menu {
+            display: none;
+            background: #ffffff;
+            border-top: 1px solid #e5e7eb;
+            padding: 1rem;
+        }
+
+        .mobile-menu.active {
+            display: block;
+        }
+
+        .mobile-menu a {
+            display: block;
+            color: #374151;
+            text-decoration: none;
+            padding: 0.75rem 0;
+            transition: color 0.3s ease;
+        }
+
+        .mobile-menu a:hover {
+            color: #2563eb;
+        }
+
+        @media (min-width: 768px) {
+            .nav-links {
+                display: flex;
+            }
+            .mobile-menu-btn {
+                display: none;
+            }
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(to bottom right, #dbeafe, #e0e7ff);
+            padding-top: 64px;
+        }
+
+        .hero-content {
+            max-width: 896px;
+            margin: 0 auto;
+            padding: 0 1rem;
+            text-align: center;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 9999px;
+            padding: 0.5rem 1rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+        }
+
+        .hero-badge svg {
+            color: #2563eb;
+        }
+
+        .hero-badge span {
+            font-size: 0.875rem;
+            color: #374151;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            color: #111827;
+            font-weight: 500;
+            line-height: 1.2;
+        }
+
+        .hero h2 {
+            font-size: 1.875rem;
+            margin-bottom: 2rem;
+            color: #2563eb;
+            font-weight: 500;
+            line-height: 1.3;
+        }
+
+        .hero-location {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            color: #4b5563;
+        }
+
+        .hero p {
+            font-size: 1.125rem;
+            color: #374151;
+            max-width: 768px;
+            margin: 0 auto 3rem;
+            line-height: 1.75;
+        }
+
+        .hero-btn {
+            display: inline-block;
+            background: #2563eb;
+            color: #ffffff;
+            padding: 0.75rem 2rem;
+            border-radius: 0.5rem;
+            text-decoration: none;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .hero-btn:hover {
+            background: #1d4ed8;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        @media (min-width: 768px) {
+            .hero h1 {
+                font-size: 3.75rem;
+            }
+            .hero h2 {
+                font-size: 2.25rem;
+            }
+        }
+
+        /* Section Styles */
+        section {
+            padding: 5rem 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.25rem;
+            margin-bottom: 1rem;
+            color: #111827;
+        }
+
+        .section-divider {
+            width: 96px;
+            height: 4px;
+            background: #2563eb;
+            margin: 0 auto;
+        }
+
+        .section-header p {
+            margin-top: 1rem;
+            color: #4b5563;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .container-md {
+            max-width: 896px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .container-lg {
+            max-width: 1024px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .bg-white {
+            background: #ffffff;
+        }
+
+        .bg-gray {
+            background: #f9fafb;
+        }
+
+        /* Overview Section */
+        .overview-intro {
+            max-width: 896px;
+            margin: 0 auto 3rem;
+            font-size: 1.125rem;
+            color: #374151;
+            line-height: 1.75;
+        }
+
+        .grid {
+            display: grid;
+            gap: 2rem;
+        }
+
+        @media (min-width: 768px) {
+            .grid-2 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .grid-3 {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .card {
+            background: #eff6ff;
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+        }
+
+        .card-icon {
+            width: 48px;
+            height: 48px;
+            background: #2563eb;
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+
+        .card-icon svg {
+            color: #ffffff;
+        }
+
+        .card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.75rem;
+            color: #111827;
+        }
+
+        .card p, .card ul {
+            color: #4b5563;
+        }
+
+        .card ul {
+            list-style: none;
+        }
+
+        .card ul li {
+            margin: 0.25rem 0;
+        }
+
+        /* Timeline Styles */
+        .timeline {
+            position: relative;
+        }
+
+        .timeline-line {
+            position: absolute;
+            left: 2rem;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #bfdbfe;
+            display: none;
+        }
+
+        @media (min-width: 768px) {
+            .timeline-line {
+                display: block;
+            }
+        }
+
+        .timeline-item {
+            position: relative;
+            background: #ffffff;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            margin-bottom: 1.5rem;
+            transition: box-shadow 0.3s ease;
+        }
+
+        .timeline-item:hover {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        .timeline-dot {
+            display: none;
+            position: absolute;
+            left: 0;
+            top: 2rem;
+            width: 64px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .timeline-dot-inner {
+            width: 16px;
+            height: 16px;
+            background: #2563eb;
+            border-radius: 50%;
+            border: 4px solid #dbeafe;
+        }
+
+        @media (min-width: 768px) {
+            .timeline-dot {
+                display: flex;
+            }
+            .timeline-content {
+                margin-left: 4rem;
+            }
+        }
+
+        .timeline-content {
+            padding: 1.5rem;
+        }
+
+        .timeline-header {
+            display: flex;
+            align-items: start;
+            justify-content: space-between;
+            cursor: pointer;
+        }
+
+        .timeline-info {
+            flex: 1;
+        }
+
+        .timeline-badge {
+            display: inline-block;
+            background: #2563eb;
+            color: #ffffff;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-date {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #4b5563;
+            font-size: 0.875rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-location {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #4b5563;
+            font-size: 0.875rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .timeline-title {
+            font-size: 1.25rem;
+            color: #111827;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-toggle {
+            background: none;
+            border: none;
+            padding: 0.5rem;
+            cursor: pointer;
+            margin-left: 1rem;
+            border-radius: 0.5rem;
+            transition: background 0.3s ease;
+        }
+
+        .timeline-toggle:hover {
+            background: #f3f4f6;
+        }
+
+        .timeline-toggle svg {
+            color: #2563eb;
+        }
+
+        .timeline-details {
+            display: none;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #e5e7eb;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .timeline-details.active {
+            display: block;
+        }
+
+        .timeline-details h4 {
+            font-weight: 600;
+            color: #111827;
+            margin-bottom: 0.75rem;
+        }
+
+        .timeline-details ul {
+            list-style: none;
+        }
+
+        .timeline-details li {
+            display: flex;
+            align-items: start;
+            gap: 0.5rem;
+            margin: 0.5rem 0;
+            color: #374151;
+        }
+
+        .timeline-details li span:first-child {
+            color: #2563eb;
+            margin-top: 0.25rem;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Company Journal Styles */
+        .journal-card {
+            background: linear-gradient(to bottom right, #eff6ff, #eef2ff);
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            margin-bottom: 3rem;
+            transition: box-shadow 0.3s ease;
+        }
+
+        .journal-card:hover {
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        .journal-header {
+            display: flex;
+            align-items: start;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .journal-icon {
+            font-size: 3rem;
+        }
+
+        .journal-title-section {
+            flex: 1;
+        }
+
+        .journal-title {
+            font-size: 1.5rem;
+            margin-bottom: 0.75rem;
+            color: #111827;
+        }
+
+        .journal-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            font-size: 0.875rem;
+            color: #4b5563;
+        }
+
+        .journal-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .journal-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .journal-section-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .journal-section-header h4 {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: #111827;
+        }
+
+        .journal-section-header svg {
+            color: #2563eb;
+        }
+
+        .journal-section p {
+            color: #374151;
+            line-height: 1.75;
+        }
+
+        .journal-grid {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .journal-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .journal-box {
+            background: #ffffff;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+        }
+
+        .journal-box ul {
+            list-style: none;
+        }
+
+        .journal-box li {
+            display: flex;
+            align-items: start;
+            gap: 0.5rem;
+            margin: 0.5rem 0;
+            color: #374151;
+        }
+
+        .journal-box li span:first-child {
+            color: #2563eb;
+            margin-top: 0.25rem;
+            flex-shrink: 0;
+        }
+
+        /* Photo Gallery Styles */
+        .gallery-icon-wrapper {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 64px;
+            height: 64px;
+            background: #2563eb;
+            border-radius: 50%;
+            margin-bottom: 1rem;
+        }
+
+        .gallery-icon-wrapper svg {
+            color: #ffffff;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .gallery-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .gallery-item {
+            position: relative;
+            background: #ffffff;
+            border-radius: 0.75rem;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            transition: all 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        .gallery-image-wrapper {
+            aspect-ratio: 4 / 3;
+            overflow: hidden;
+        }
+
+        .gallery-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover .gallery-image {
+            transform: scale(1.1);
+        }
+
+        .gallery-caption {
+            padding: 1rem;
+        }
+
+        .gallery-badge {
+            display: inline-block;
+            background: #dbeafe;
+            color: #1e40af;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .gallery-caption p {
+            color: #374151;
+        }
+
+        /* Reflections Styles */
+        .reflection-icon-wrapper {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 64px;
+            height: 64px;
+            background: #2563eb;
+            border-radius: 50%;
+            margin-bottom: 1rem;
+        }
+
+        .reflection-icon-wrapper svg {
+            color: #ffffff;
+        }
+
+        .reflection-card {
+            background: linear-gradient(to bottom right, #eff6ff, #eef2ff);
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .reflection-card-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .reflection-icon {
+            width: 40px;
+            height: 40px;
+            background: #2563eb;
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .reflection-icon svg {
+            color: #ffffff;
+        }
+
+        .reflection-card h3 {
+            font-size: 1.5rem;
+            color: #111827;
+        }
+
+        .reflection-card p {
+            color: #374151;
+            line-height: 1.75;
+        }
+
+        .reflection-subsection {
+            margin-bottom: 1rem;
+        }
+
+        .reflection-subsection h4 {
+            font-weight: 600;
+            color: #111827;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .reflection-subsection svg {
+            color: #2563eb;
+        }
+
+        .reflection-subsection ul {
+            list-style: none;
+            margin-left: 1.5rem;
+        }
+
+        .reflection-subsection li {
+            color: #374151;
+            margin: 0.25rem 0;
+        }
+
+        .reflection-final {
+            background: linear-gradient(to bottom right, #2563eb, #4f46e5);
+            color: #ffffff;
+            border-radius: 1rem;
+            padding: 2rem;
+        }
+
+        .reflection-final p {
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1.75;
+            margin-bottom: 1rem;
+        }
+
+        .reflection-final p:last-child {
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 0;
+        }
+
+        .reflection-final-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .reflection-final-icon svg {
+            color: #ffffff;
+        }
+
+        /* Footer Styles */
+        footer {
+            background: #111827;
+            color: #ffffff;
+            padding: 3rem 0;
+        }
+
+        .footer-grid {
+            display: grid;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        @media (min-width: 768px) {
+            .footer-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .footer-section h3 {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-section svg {
+            color: #60a5fa;
+        }
+
+        .footer-section p,
+        .footer-section li {
+            color: #9ca3af;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section li {
+            font-size: 0.875rem;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #374151;
+            padding-top: 2rem;
+            text-align: center;
+        }
+
+        .footer-bottom p {
+            color: #9ca3af;
+            font-size: 0.875rem;
+            margin: 0.5rem 0;
+        }
+
+        /* SVG Icons */
+        .icon {
+            width: 24px;
+            height: 24px;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            fill: none;
+        }
+
+        .icon-sm {
+            width: 20px;
+            height: 20px;
+        }
+
+        .icon-lg {
+            width: 28px;
+            height: 28px;
+        }
+
+        .icon-16 {
+            width: 16px;
+            height: 16px;
+        }
+
+        .icon-18 {
+            width: 18px;
+            height: 18px;
+        }
+
+        .profile-image {
+            border-radius: 50px 50px;
+            
+        }
+
+        
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="#hero" class="nav-logo">Educational Tour Portfolio</a>
+            
+            <div class="nav-links">
+                <a href="#hero">Home</a>
+                <a href="#overview">Overview</a>
+                <a href="#timeline">Timeline</a>
+                <a href="#journals">Journals</a>
+                <a href="#gallery">Gallery</a>
+                <a href="#reflections">Reflections</a>
+            </div>
+
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+                <svg class="icon" id="menuIcon">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+                <svg class="icon" id="closeIcon" style="display: none;">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="#hero">Home</a>
+            <a href="#overview">Overview</a>
+            <a href="#timeline">Timeline</a>
+            <a href="#journals">Journals</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#reflections">Reflections</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <svg class="icon-sm">
+                    <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                    <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                </svg>
+                <span>Joshua P. Gemarino's Portfolio</span>
+
+                
+            </div>
+            <div class="profile-div">
+                <img 
+                    src="picture.jpg" 
+                    alt="Student Profile" 
+                    width="100px"
+                    height="100px"
+                    class="profile-image"
+                 />
+            </div>
+            <h1>Educational Tour Portfolio</h1>
+            <h2>Cebu–Bohol Educational Tour & Industry Exposure</h2>
+
+            <div class="hero-location">
+                <svg class="icon-sm">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+                <span>November 12–15, 2025</span>
+            </div>
+
+            <p>
+                A comprehensive journey through the IT industry landscape of Cebu and Bohol, 
+                featuring hands-on learning experiences at leading technology companies, startups, 
+                and emergency response centers. This educational tour bridges academic knowledge 
+                with real-world applications, fostering professional growth and innovation mindset.
+            </p>
+
+            <a href="#overview" class="hero-btn">Explore Journey</a>
+        </div>
+    </section>
+
+    <!-- Tour Overview Section -->
+    <section id="overview" class="bg-white">
+        <div class="container">
+            <div class="section-header">
+                <h2>Tour Overview</h2>
+                <div class="section-divider"></div>
+            </div>
+
+            <div class="overview-intro">
+                <p>
+                    This educational tour provides BSIT students with invaluable exposure to the IT 
+                    industry's practical applications and real-world challenges. Through visits to 
+                    diverse organizations—from startup incubators to established tech companies—students 
+                    gain insights into cybersecurity, data analytics, virtual reality, and emergency 
+                    response systems.
+                </p>
+            </div>
+
+            <div class="grid grid-2 grid-3">
+                <div class="card">
+                    <div class="card-icon">
+                        <svg class="icon">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <path d="M16 8l-6 6-3-3"></path>
+                        </svg>
+                    </div>
+                    <h3>Purpose</h3>
+                    <p>
+                        To bridge the gap between academic learning and industry practice, providing 
+                        students with firsthand experience of IT applications in various sectors.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">
+                        <svg class="icon">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                            <circle cx="12" cy="10" r="3"></circle>
+                        </svg>
+                    </div>
+                    <h3>Destinations</h3>
+                    <p style="margin-bottom: 0.5rem;"><strong>Cebu City:</strong> Technology hubs and IT companies</p>
+                    <p><strong>Bohol:</strong> Emergency response and public safety systems</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">
+                        <svg class="icon">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                            <line x1="16" y1="2" x2="16" y2="6"></line>
+                            <line x1="8" y1="2" x2="8" y2="6"></line>
+                            <line x1="3" y1="10" x2="21" y2="10"></line>
+                        </svg>
+                    </div>
+                    <h3>Duration</h3>
+                    <p>
+                        November 12–15, 2025<br>
+                        4 days of intensive learning and industry exposure
+                    </p>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">
+                        <svg class="icon">
+                            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                        </svg>
+                    </div>
+                    <h3>Fields Covered</h3>
+                    <ul>
+                        <li>• Information Technology</li>
+                        <li>• Business Innovation</li>
+                        <li>• Data Analytics</li>
+                        <li>• VR Technology</li>
+                        <li>• Emergency Response</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">
+                        <svg class="icon">
+                            <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"></path>
+                            <path d="M9 18h6"></path>
+                            <path d="M10 22h4"></path>
+                        </svg>
+                    </div>
+                    <h3>Key Objectives</h3>
+                    <ul>
+                        <li>• Industry exposure</li>
+                        <li>• Real-world IT applications</li>
+                        <li>• Career awareness</li>
+                        <li>• Professional networking</li>
+                        <li>• Skill development</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">
+                        <svg class="icon">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <path d="M16 8l-6 6-3-3"></path>
+                        </svg>
+                    </div>
+                    <h3>Learning Outcomes</h3>
+                    <ul>
+                        <li>• Technical awareness</li>
+                        <li>• Professional skills</li>
+                        <li>• Innovation mindset</li>
+                        <li>• Career readiness</li>
+                        <li>• Industry insights</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section id="timeline" class="bg-gray">
+        <div class="container-lg">
+            <div class="section-header">
+                <h2>Daily Timeline</h2>
+                <div class="section-divider"></div>
+                <p>A day-by-day breakdown of our educational journey</p>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-line"></div>
+
+                <!-- Day 1 -->
+                <div class="timeline-item">
+                    <div class="timeline-dot">
+                        <div class="timeline-dot-inner"></div>
+                    </div>
+                    <div class="timeline-content">
+                        <div class="timeline-header" onclick="toggleTimeline(1)">
+                            <div class="timeline-info">
+                                <span class="timeline-badge">Day 1</span>
+                                <div class="timeline-date">
+                                    <svg class="icon-16">
+                                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                                    </svg>
+                                    <span>November 12, 2025</span>
+                                </div>
+                                <div class="timeline-location">
+                                    <svg class="icon-16">
+                                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                        <circle cx="12" cy="10" r="3"></circle>
+                                    </svg>
+                                    <span>Cebu City</span>
+                                </div>
+                                <h3 class="timeline-title">UP IN IT Cebu Information Technology Center</h3>
+                            </div>
+                            <button class="timeline-toggle">
+                                <svg class="icon" id="chevron-1-down">
+                                    <polyline points="6 9 12 15 18 9"></polyline>
+                                </svg>
+                                <svg class="icon" id="chevron-1-up" style="display: none;">
+                                    <polyline points="18 15 12 9 6 15"></polyline>
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="timeline-details" id="details-1">
+                            <h4>Highlights:</h4>
+                            <ul>
+                                <li><span>•</span><span>Introduction to startup incubation and mentorship programs</span></li>
+                                <li><span>•</span><span>Tour of UP Cebu Fablab facilities</span></li>
+                                <li><span>•</span><span>Understanding business planning and innovation support</span></li>
+                                <li><span>•</span><span>Networking with startup founders and incubator managers</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Day 2 -->
+                <div class="timeline-item">
+                    <div class="timeline-dot">
+                        <div class="timeline-dot-inner"></div>
+                    </div>
+                    <div class="timeline-content">
+                        <div class="timeline-header" onclick="toggleTimeline(2)">
+                            <div class="timeline-info">
+                                <span class="timeline-badge">Day 2</span>
+                                <div class="timeline-date">
+                                    <svg class="icon-16">
+                                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                                    </svg>
+                                    <span>November 13, 2025</span>
+                                </div>
+                                <div class="timeline-location">
+                                    <svg class="icon-16">
+                                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                        <circle cx="12" cy="10" r="3"></circle>
+                                    </svg>
+                                    <span>Cebu City</span>
+                                </div>
+                                <h3 class="timeline-title">RIVAN IT Cebu</h3>
+                                <h3 class="timeline-title">Dynata Philippines Inc.</h3>
+                            </div>
+                            <button class="timeline-toggle">
+                                <svg class="icon" id="chevron-2-down">
+                                    <polyline points="6 9 12 15 18 9"></polyline>
+                                </svg>
+                                <svg class="icon" id="chevron-2-up" style="display: none;">
+                                    <polyline points="18 15 12 9 6 15"></polyline>
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="timeline-details" id="details-2">
+                            <h4>Highlights:</h4>
+                            <ul>
+                                <li><span>•</span><span>Hands-on cybersecurity and network engineering demonstrations</span></li>
+                                <li><span>•</span><span>Cisco networking equipment exploration</span></li>
+                                <li><span>•</span><span>Data analytics and consumer insights workshop</span></li>
+                                <li><span>•</span><span>Understanding research methodologies and data accuracy</span></li>
+                                <li><span>•</span><span>Career specialization in IT fields discussion</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Day 3 -->
+                <div class="timeline-item">
+                    <div class="timeline-dot">
+                        <div class="timeline-dot-inner"></div>
+                    </div>
+                    <div class="timeline-content">
+                        <div class="timeline-header" onclick="toggleTimeline(3)">
+                            <div class="timeline-info">
+                                <span class="timeline-badge">Day 3</span>
+                                <div class="timeline-date">
+                                    <svg class="icon-16">
+                                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                                    </svg>
+                                    <span>November 14, 2025</span>
+                                </div>
+                                <div class="timeline-location">
+                                    <svg class="icon-16">
+                                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                        <circle cx="12" cy="10" r="3"></circle>
+                                    </svg>
+                                    <span>Cebu City</span>
+                                </div>
+                                <h3 class="timeline-title">Mata Technologies Inc.</h3>
+                            </div>
+                            <button class="timeline-toggle">
+                                <svg class="icon" id="chevron-3-down">
+                                    <polyline points="6 9 12 15 18 9"></polyline>
+                                </svg>
+                                <svg class="icon" id="chevron-3-up" style="display: none;">
+                                    <polyline points="18 15 12 9 6 15"></polyline>
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="timeline-details" id="details-3">
+                            <h4>Highlights:</h4>
+                            <ul>
+                                <li><span>•</span><span>Virtual Reality (VR) technology demonstrations</span></li>
+                                <li><span>•</span><span>360° mapping and virtual tour creation process</span></li>
+                                <li><span>•</span><span>Applications in tourism and real estate sectors</span></li>
+                                <li><span>•</span><span>Digital visualization and innovation techniques</span></li>
+                                <li><span>•</span><span>Hands-on VR headset experience</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Day 4 -->
+                <div class="timeline-item">
+                    <div class="timeline-dot">
+                        <div class="timeline-dot-inner"></div>
+                    </div>
+                    <div class="timeline-content">
+                        <div class="timeline-header" onclick="toggleTimeline(4)">
+                            <div class="timeline-info">
+                                <span class="timeline-badge">Day 4</span>
+                                <div class="timeline-date">
+                                    <svg class="icon-16">
+                                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                                    </svg>
+                                    <span>November 15, 2025</span>
+                                </div>
+                                <div class="timeline-location">
+                                    <svg class="icon-16">
+                                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                        <circle cx="12" cy="10" r="3"></circle>
+                                    </svg>
+                                    <span>Bohol</span>
+                                </div>
+                                <h3 class="timeline-title">T.A.R.S.I.E.R. 117</h3>
+                            </div>
+                            <button class="timeline-toggle">
+                                <svg class="icon" id="chevron-4-down">
+                                    <polyline points="6 9 12 15 18 9"></polyline>
+                                </svg>
+                                <svg class="icon" id="chevron-4-up" style="display: none;">
+                                    <polyline points="18 15 12 9 6 15"></polyline>
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="timeline-details" id="details-4">
+                            <h4>Highlights:</h4>
+                            <ul>
+                                <li><span>•</span><span>Emergency response systems and protocols</span></li>
+                                <li><span>•</span><span>Disaster management technology overview</span></li>
+                                <li><span>•</span><span>Public safety communication systems</span></li>
+                                <li><span>•</span><span>Coordination and rapid response technologies</span></li>
+                                <li><span>•</span><span>Real-world crisis management scenarios</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Company Journals Section -->
+    <section id="journals" class="bg-white">
+        <div class="container">
+            <div class="section-header">
+                <h2>Company Journals</h2>
+                <div class="section-divider"></div>
+                <p>Detailed insights and observations from each company visit</p>
+            </div>
+
+            <!-- UP Cebu -->
+            <div class="journal-card">
+                <div class="journal-header">
+                    <span class="journal-icon">🚀</span>
+                    <div class="journal-title-section">
+                        <h3 class="journal-title">UP Cebu – Business Incubator for Information Technology</h3>
+                        <div class="journal-meta">
+                            <div class="journal-meta-item">
+                                <svg class="icon-16">
+                                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                                </svg>
+                                <span>Date: November 12, 2025</span>
+                            </div>
+                            <div class="journal-meta-item">
+                                <svg class="icon-16">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="12" cy="7" r="4"></circle>
+                                </svg>
+                                <span>Facilitator: Jason Nieve – Incubator Manager</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="journal-section">
+                    <div class="journal-section-header">
+                        <svg class="icon-sm">
+                            <rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect>
+                            <line x1="9" y1="22" x2="15" y2="22"></line>
+                            <line x1="8" y1="6" x2="16" y2="6"></line>
+                            <line x1="8" y1="10" x2="16" y2="10"></line>
+                            <line x1="8" y1="14" x2="16" y2="14"></line>
+                        </svg>
+                        <h4>Company Overview</h4>
+                    </div>
+                    <p>The UP Cebu Business Incubator for Information Technology (CeBu InIT) is a technology business incubation center established by the University of the Philippines Cebu in partnership with the Department of Science and Technology (DOST). Located at the UP Cebu campus in Lahug, Cebu City, Cebu InIT aims to nurture and support technology-based startups, particularly in information and communication technology, creative media, and innovation-driven industries. It provides startup companies with office spaces, mentoring, business development training, networking opportunities, and access to university resources such as faculty expertise, student interns, and research facilities. The incubator also collaborates with the UP Cebu Fablab to help entrepreneurs develop prototypes and bring their ideas to market. Since its founding in 2010, CeBu inIT has successfully supported numerous startups, many of which have graduated and become self-sustaining businesses. It continues to serve as a hub for innovation and entrepreneurship in the Visayas region.</p>
+                </div>
+
+                <div class="journal-grid">
+                    <div class="journal-box">
+                        <div class="journal-section-header">
+                            <svg class="icon-sm">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                            <h4>Observations</h4>
+                        </div>
+                        <ul>
+                            <li><span>•</span><span>Up conpany Supports little entreprenuers </span></li>
+                            <li><span>•</span><span>Guides and will provide for the starters of taking the path of entrepreneurship</span></li>
+                            <li><span>•</span><span>Is supportive on the starting entrepreneurs as long as it stands and keeps going</span></li>
+                        </ul>
+                    </div>
+
+                    <div class="journal-box">
+                        <div class="journal-section-header">
+                            <svg class="icon-sm">
+                                <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"></path>
+                                <path d="M9 18h6"></path>
+                                <path d="M10 22h4"></path>
+                            </svg>
+                            <h4>Key Learnings</h4>
+                        </div>
+                        <ul>
+                            <li><span>•</span><span>This company brings the best out of the people that wants to promote their business etc.</span></li>
+                            <li><span>•</span><span>UP Cebu Gives knowledge, vast ideas, wisdom to the people that wants to learn</span></li>
+                            <li><span>•</span><span>Guides the new starters on how to build up their path</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIVAN IT -->
+            <div class="journal-card">
+                <div class="journal-header">
+                    <span class="journal-icon">🔐</span>
+                    <div class="journal-title-section">
+                        <h3 class="journal-title">RIVAN IT Cebu</h3>
+                        <div class="journal-meta">
+                            <div class="journal-meta-item">
+                                <svg class="icon-16">
+                                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                                </svg>
+                                <span>Date: November 13, 2025</span>
+                            </div>
+                            <div class="journal-meta-item">
+                                <svg class="icon-16">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="12" cy="7" r="4"></circle>
+                                </svg>
+                                <span>Facilitator: Anton Diego H. Lim</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="journal-section">
+                    <div class="journal-section-header">
+                        <svg class="icon-sm">
+                            <rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect>
+                            <line x1="9" y1="22" x2="15" y2="22"></line>
+                            <line x1="8" y1="6" x2="16" y2="6"></line>
+                            <line x1="8" y1="10" x2="16" y2="10"></line>
+                            <line x1="8" y1="14" x2="16" y2="14"></line>
+                        </svg>
+                        <h4>Company Overview</h4>
+                    </div>
+                    <p>RivanCyber empowers IT professionals, fosters innovation, and uncovers exceptional talent across the evolving tech landscape. Through skill development, growth opportunities, and a dynamic community, we drive progress and shape a transformative future for</p>
+                </div>
+
+                <div class="journal-grid">
+                    <div class="journal-box">
+                        <div class="journal-section-header">
+                            <svg class="icon-sm">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                            <h4>Observations</h4>
+                        </div>
+                        <ul>
+                            <p>what ive observed in Rivun IT Cebu is that it is purt of that is like a call center with and phones to establish a company a part of networking connecting routers connection throughout the city or internationaly</p>
+                            
+                        </ul>
+                    </div>
+
+                    <div class="journal-box">
+                        <div class="journal-section-header">
+                            <svg class="icon-sm">
+                                <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"></path>
+                                <path d="M9 18h6"></path>
+                                <path d="M10 22h4"></path>
+                            </svg>
+                            <h4>Key Learnings</h4>
+                        </div>
+                        <ul>
+                            <p>What I Learned much about this company is that their could be more jobs there online as the Jobs out their cant be found physically but can easily be found online and our facilitator teaches us that  we are the luckiest students in our era to experience the internet and the internet is vast and not limited as we are teached to take advantage of the advancing world of the IT and be successful in our journey</p>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dynata -->
+            <div class="journal-card">
+                <div class="journal-header">
+                    <span class="journal-icon">📊</span>
+                    <div class="journal-title-section">
+                        <h3 class="journal-title">Dynata Philippines Inc.</h3>
+                        <div class="journal-meta">
+                            <div class="journal-meta-item">
+                                <svg class="icon-16">
+                                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                                </svg>
+                                <span>Date: November 13, 2025</span>
+                            </div>
+                            <div class="journal-meta-item">
+                                <svg class="icon-16">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="12" cy="7" r="4"></circle>
+                                </svg>
+                                <span>Facilitator: Kevin Lou</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="journal-section">
+                    <div class="journal-section-header">
+                        <svg class="icon-sm">
+                            <rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect>
+                            <line x1="9" y1="22" x2="15" y2="22"></line>
+                            <line x1="8" y1="6" x2="16" y2="6"></line>
+                            <line x1="8" y1="10" x2="16" y2="10"></line>
+                            <line x1="8" y1="14" x2="16" y2="14"></line>
+                        </svg>
+                        <h4>Company Overview</h4>
+                    </div>
+                    <p>DYNATA PHILIPPINES INC. the Dynata platform, an all-in-one solution for insights, activation and measurement, leverages our rebust data, innovative technology and more than 40 years' experience as a pioneer in consumer and 828 insights. Our vision for the Dynata platform is to autorsate the entire marketing continum, with capabilities to target audiences; uncover insights; connect data; activate, measure and optimize campaigns; and analyze, visualize, publish and share those insights to drive your business growth. We've helped more than 6,000 market research firms, brands, media and advertising agencies,</p>
+                </div>
+
+                <div class="journal-grid">
+                    <div class="journal-box">
+                        <div class="journal-section-header">
+                            <svg class="icon-sm">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                            <h4>Observations</h4>
+                        </div>
+                        <ul>
+                            <p>I observed about the dynata company company is that they are focused on building growth as the company they are promoting an approachable vibe around the colleague which is the crucial part of the company's growth as we are thought that not only the belief we know is the path we will follow but into the future as we are going there will be bitter ways or alternative ways to do things</p>
+                        </ul>
+                    </div>
+
+                    <div class="journal-box">
+                        <div class="journal-section-header">
+                            <svg class="icon-sm">
+                                <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"></path>
+                                <path d="M9 18h6"></path>
+                                <path d="M10 22h4"></path>
+                            </svg>
+                            <h4>Key Learnings</h4>
+                        </div>
+                        <ul>
+                            <p>I learned about what are the needs of the company to be successful is to keep going and as the growth is helping each other taking initiative on what you ddo better and assign them and that itself is the best part of the company and as it is open to everyone about insights, growth, decision making as it matters to everyone </p>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mata Technologies -->
+            <div class="journal-card">
+                <div class="journal-header">
+                    <span class="journal-icon">🥽</span>
+                    <div class="journal-title-section">
+                        <h3 class="journal-title">Mata Technologies Inc.</h3>
+                        <div class="journal-meta">
+                            <div class="journal-meta-item">
+                                <svg class="icon-16">
+                                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                                </svg>
+                                <span>Date: November 14, 2025</span>
+                            </div>
+                            <div class="journal-meta-item">
+                                <svg class="icon-16">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="12" cy="7" r="4"></circle>
+                                </svg>
+                                <span>Facilitator: Kertinel Andre C. Tantuan</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="journal-section">
+                    <div class="journal-section-header">
+                        <svg class="icon-sm">
+                            <rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect>
+                            <line x1="9" y1="22" x2="15" y2="22"></line>
+                            <line x1="8" y1="6" x2="16" y2="6"></line>
+                            <line x1="8" y1="10" x2="16" y2="10"></line>
+                            <line x1="8" y1="14" x2="16" y2="14"></line>
+                        </svg>
+                        <h4>Company Overview</h4>
+                    </div>
+                    <p>MATA WHO WE ARE Mata Technologies inc. is a homegrown provider of virtual tours for real estate in the Philippines. It is also the virtual reality map provider of tourist destinations in the country. Deriving its name from the Filipino word "mata," which means eyes, Mata Tech aims to give you a 360 preview of real estate properties and notable destinations To create a vutual map of tourist destinations</p>
+                </div>
+
+                <div class="journal-grid">
+                    <div class="journal-box">
+                        <div class="journal-section-header">
+                            <svg class="icon-sm">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                            <h4>Observations</h4>
+                        </div>
+                        <ul>
+                        <p>as the name suggests called mata it is the eyes of the virtual world this company explores the lacking of such websites of the company such as google maps, Mata promotes their new version of the maps with more experiences as seeing the places without going their with such excellent details and what there is to know</p>
+                        </ul>
+                    </div>
+
+                    <div class="journal-box">
+                        <div class="journal-section-header">
+                            <svg class="icon-sm">
+                                <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"></path>
+                                <path d="M9 18h6"></path>
+                                <path d="M10 22h4"></path>
+                            </svg>
+                            <h4>Key Learnings</h4>
+                        </div>
+                        <ul>
+                            <p>I learned that this company helps travelers or tourist to the real world as this company shows the details and improved sighting of the maps as they provide such details for the travelers or tourist on where to go where to buy all of the details the travelers need are there and this is the best part of the maps so far</p>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TARSIER 117 -->
+            <div class="journal-card">
+                <div class="journal-header">
+                    <span class="journal-icon">🚨</span>
+                    <div class="journal-title-section">
+                        <h3 class="journal-title">T.A.R.S.I.E.R. 117</h3>
+                        <div class="journal-meta">
+                            <div class="journal-meta-item">
+                                <svg class="icon-16">
+                                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                                </svg>
+                                <span>Date: November 15, 2025</span>
+                            </div>
+                            <div class="journal-meta-item">
+                                <svg class="icon-16">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="12" cy="7" r="4"></circle>
+                                </svg>
+                                <span>Facilitator: Emergency Response Team</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="journal-section">
+                    <div class="journal-section-header">
+                        <svg class="icon-sm">
+                            <rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect>
+                            <line x1="9" y1="22" x2="15" y2="22"></line>
+                            <line x1="8" y1="6" x2="16" y2="6"></line>
+                            <line x1="8" y1="10" x2="16" y2="10"></line>
+                            <line x1="8" y1="14" x2="16" y2="14"></line>
+                        </svg>
+                        <h4>Company Overview</h4>
+                    </div>
+                    <p>T.A.R.S.I.E.R. 117 (Tagbilaran Advanced Response System for Integrated Emergency Relief) is Bohol's comprehensive emergency response and disaster management center. The facility coordinates rescue operations, disaster response, medical emergencies, and public safety initiatives across the province. Equipped with modern communication systems, emergency vehicles, and trained personnel, T.A.R.S.I.E.R. 117 serves as the critical hub for protecting lives and communities during crises.</p>
+                </div>
+
+                <div class="journal-grid">
+                    <div class="journal-box">
+                        <div class="journal-section-header">
+                            <svg class="icon-sm">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                            <h4>Observations</h4>
+                        </div>
+                        <ul>
+                            <P>my observations is that this company rises on evolving to the needs of the towns people about their safety as they want to help those in need especially the poorest of the poor to have the same access as the average people have on the hotline for rescue and services as the T.A.R.S.I.E.R 117 company aims for the best surveillance of the city so that they can act quickly and send rescue ASAP </P>
+                        </ul>
+                    </div>
+
+                    <div class="journal-box">
+                        <div class="journal-section-header">
+                            <svg class="icon-sm">
+                                <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"></path>
+                                <path d="M9 18h6"></path>
+                                <path d="M10 22h4"></path>
+                            </svg>
+                            <h4>Key Learnings</h4>
+                        </div>
+                        <ul>
+                            <p>I learned that this company uses the virtual world into the best use of its security and safety of the locals which is the best move in the world as they can provide such rescue mission quickly as they can quickly save lives and rescue people</p>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Photo Gallery Section -->
+    <section id="gallery" class="bg-gray">
+        <div class="container">
+            <div class="section-header">
+                <div class="gallery-icon-wrapper">
+                    <svg class="icon-lg">
+                        <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                        <circle cx="12" cy="13" r="4"></circle>
+                    </svg>
+                </div>
+                <h2>Photo Gallery</h2>
+                <div class="section-divider"></div>
+                <p>Visual highlights from our educational tour experience</p>
+            </div>
+
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <div class="gallery-image-wrapper">
+                        <img src="upcebuit.jpg" alt="UP Cebu Campus" class="gallery-image">
+                    </div>
+                    <div class="gallery-caption">
+                        <span class="gallery-badge"></span>
+                        
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <div class="gallery-image-wrapper">
+                        <img src="upcebuit2.jpg" alt="UP Cebu Campus" class="gallery-image">
+                    </div>
+                    <div class="gallery-caption">
+                        <span class="gallery-badge"></span>
+                        
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <div class="gallery-image-wrapper">
+                        <img src="upcebuit3.jpg" alt="Startup workspace" class="gallery-image">
+                    </div>
+                    <div class="gallery-caption">
+                        <span class="gallery-badge"></span>
+                        
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <div class="gallery-image-wrapper">
+                        <img src="upcebuit2.jpg" alt="Cybersecurity office" class="gallery-image">
+                    </div>
+                    <div class="gallery-caption">
+                        <span class="gallery-badge"></span>
+                        
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <div class="gallery-image-wrapper">
+                        <img src="MATA day 2.jpg" alt="Network engineering lab" class="gallery-image">
+                    </div>
+                    <div class="gallery-caption">
+                        <span class="gallery-badge"></span>
+                        
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <div class="gallery-image-wrapper">
+                        <img src="Day2.jpg" alt="Data analytics" class="gallery-image">
+                    </div>
+                    <div class="gallery-caption">
+                        <span class="gallery-badge"></span>
+                        
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <div class="gallery-image-wrapper">
+                        <img src="another day 2.jpg" alt="Learning session" class="gallery-image">
+                    </div>
+                    <div class="gallery-caption">
+                        <span class="gallery-badge"></span>
+                       
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <div class="gallery-image-wrapper">
+                        <img src="MATA day 2.jpg  " alt="VR technology" class="gallery-image">
+                    </div>
+                    <div class="gallery-caption">
+                        <span class="gallery-badge"></span>
+                        
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <div class="gallery-image-wrapper">
+                        <img src="rivan it.jpg" alt="VR experience" class="gallery-image">
+                    </div>
+                    <div class="gallery-caption">
+                        <span class="gallery-badge"></span>
+                        
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <div class="gallery-image-wrapper">
+                        <img src="day 3.jpg" alt="Bohol Chocolate Hills" class="gallery-image">
+                    </div>
+                    <div class="gallery-caption">
+                        <span class="gallery-badge"></span>
+                       
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <div class="gallery-image-wrapper">
+                        <img src="day 4.jpg" alt="Emergency response center" class="gallery-image">
+                    </div>
+                    <div class="gallery-caption">
+                        <span class="gallery-badge"></span>
+                       
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <div class="gallery-image-wrapper">
+                        <img src="day 4s.jpg" alt="Cebu City" class="gallery-image">
+                    </div>
+                    <div class="gallery-caption">
+                        <span class="gallery-badge"></span>
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reflections Section -->
+    <section id="reflections" class="bg-white">
+        <div class="container-md">
+            <div class="section-header">
+                <div class="reflection-icon-wrapper">
+                    <svg class="icon-lg">
+                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                    </svg>
+                </div>
+                <h2>Personal Reflections</h2>
+                <div class="section-divider"></div>
+            </div>
+
+            <!-- Overall Experience -->
+            <div class="reflection-card">
+                <div class="reflection-card-header">
+                    <div class="reflection-icon">
+                        <svg class="icon-sm">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <path d="M16 8l-6 6-3-3"></path>
+                        </svg>
+                    </div>
+                    <h3>Overall Experience</h3>
+                </div>
+                <p>This educational tour has been an eye-opening and transformative experience that bridged the gap between classroom theories and real-world IT applications. Visiting five diverse organizations—from startup incubators to established tech firms and emergency response centers—provided a comprehensive view of how information technology shapes different industries. Each visit offered unique perspectives on innovation, problem-solving, and the practical implementation of IT solutions. The hands-on demonstrations, engaging discussions with industry professionals, and exposure to cutting-edge technologies like VR, cybersecurity systems, and data analytics platforms have significantly broadened my understanding of what a career in IT truly entails.</p>
+            </div>
+
+            <!-- Skills Gained -->
+            <div class="reflection-card">
+                <div class="reflection-card-header">
+                    <div class="reflection-icon">
+                        <svg class="icon-sm">
+                            <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+                            <polyline points="17 6 23 6 23 12"></polyline>
+                        </svg>
+                    </div>
+                    <h3>Skills and Competencies Gained</h3>
+                </div>
+                <div class="grid grid-2">
+                    <div class="reflection-subsection">
+                        <h4>
+                            <svg class="icon-18">
+                                <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"></path>
+                                <path d="M9 18h6"></path>
+                                <path d="M10 22h4"></path>
+                            </svg>
+                            Technical Awareness
+                        </h4>
+                        <ul>
+                            <li>• Understanding of cybersecurity principles and network engineering</li>
+                            <li>• Exposure to data analytics methodologies and tools</li>
+                            <li>• Hands-on experience with VR technology and 360° mapping</li>
+                            <li>• Knowledge of emergency response communication systems</li>
+                        </ul>
+                    </div>
+                    <div class="reflection-subsection">
+                        <h4>
+                            <svg class="icon-18">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="9" cy="7" r="4"></circle>
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                            </svg>
+                            Professional Skills
+                        </h4>
+                        <ul>
+                            <li>• Enhanced communication and active listening abilities</li>
+                            <li>• Professional networking and relationship building</li>
+                            <li>• Teamwork and collaboration during group activities</li>
+                            <li>• Critical thinking and analytical observation</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="reflection-subsection" style="margin-top: 1rem;">
+                    <h4>
+                        
+                        </svg>
+                        
+                    </h4>
+                    
+                </div>
+            </div>
+
+            <!-- Challenges and Lessons -->
+            <div class="reflection-card">
+                <div class="reflection-card-header">
+                    <div class="reflection-icon">
+                        <svg class="icon-sm">
+                            <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"></path>
+                            <path d="M9 18h6"></path>
+                            <path d="M10 22h4"></path>
+                        </svg>
+                    </div>
+                    <h3>Challenges Faced and Lessons Learned</h3>
+                </div>
+                <div class="reflection-subsection">
+                    <h4>Challenge: Information Overload</h4>
+                    <p><strong>Lesson:</strong> Developed better note-taking strategies and learned to identify key takeaways from complex technical presentations. Realized the importance of asking clarifying questions and seeking additional resources for deeper understanding.</p>
+                </div>
+                <div class="reflection-subsection">
+                    <h4>Challenge: Bridging Theory and Practice</h4>
+                    <p><strong>Lesson:</strong> Recognized that academic knowledge provides the foundation, but practical application requires adaptability, creativity, and continuous learning. Understanding real-world constraints like budgets, timelines, and client requirements was particularly enlightening.</p>
+                </div>
+                <div class="reflection-subsection">
+                    <h4>Challenge: Time Management</h4>
+                    <p><strong>Lesson:</strong> Balancing multiple site visits, taking comprehensive notes, capturing photos, and engaging meaningfully required effective time management and prioritization—skills essential for professional success.</p>
+                </div>
+            </div>
+
+            <!-- Academic and Career Growth -->
+            <div class="reflection-card">
+                <div class="reflection-card-header">
+                    <div class="reflection-icon">
+                        <svg class="icon-sm">
+                            <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+                            <polyline points="17 6 23 6 23 12"></polyline>
+                        </svg>
+                    </div>
+                    <h3>Contribution to Academic Growth and Career Motivation</h3>
+                </div>
+                <p style="margin-bottom: 1rem;">This educational tour has profoundly impacted my academic journey and career aspirations. It transformed abstract concepts from textbooks into tangible, real-world applications, making my studies more relevant and engaging. Witnessing how IT professionals solve complex problems, innovate solutions, and contribute to society has reinforced my passion for technology and motivated me to excel in my coursework.</p>
+                <p>The tour also provided clarity on which areas of IT align most with my interests and strengths. I am now more focused on pursuing specific skills and certifications that will make me competitive in the job market. Meeting inspiring professionals who shared their career journeys gave me valuable mentorship and insights on how to navigate my own path successfully.</p>
+            </div>
+
+            <!-- Final Takeaway -->
+            <div class="reflection-final">
+                <div class="reflection-card-header">
+                    <div class="reflection-final-icon">
+                        <svg class="icon-sm">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                        </svg>
+                    </div>
+                    <h3>Final Takeaway</h3>
+                </div>
+                <p>The Cebu–Bohol Educational Tour was not just an academic requirement—it was a transformative journey that shaped my professional identity and personal growth. It taught me that success in IT requires more than technical skills; it demands curiosity, adaptability, ethical responsibility, and a commitment to lifelong learning.</p>
+                <p>I am deeply grateful for the opportunity to learn from industry leaders, explore innovative technologies, and connect with fellow students who share the same passion. This experience has equipped me with practical knowledge, professional insights, and renewed motivation to pursue excellence in my BSIT journey.</p>
+                <p>Moving forward, I am committed to applying what I've learned, continuously developing my skills, and contributing meaningfully to the IT industry and society.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h3>
+                        <svg class="icon">
+                            <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                            <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                        </svg>
+                        Student Portfolio
+                    </h3>
+                    <p>Bachelor of Science in Information Technology</p>
+                    <p>Academic Year 2025-2026</p>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Educational Tour</h3>
+                    <div style="display: flex; align-items: start; gap: 0.5rem; color: #9ca3af; margin-bottom: 0.5rem;">
+                        <svg class="icon-18" style="margin-top: 0.25rem; flex-shrink: 0;">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                            <line x1="16" y1="2" x2="16" y2="6"></line>
+                            <line x1="8" y1="2" x2="8" y2="6"></line>
+                            <line x1="3" y1="10" x2="21" y2="10"></line>
+                        </svg>
+                        <div>
+                            <p>November 12–15, 2025</p>
+                            <p>Cebu City & Bohol</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Companies Visited</h3>
+                    <ul>
+                        <li>• UP Cebu Business Incubator</li>
+                        <li>• RIVAN IT Cebu</li>
+                        <li>• Dynata Philippines Inc.</li>
+                        <li>• Mata Technologies Inc.</li>
+                        <li>• T.A.R.S.I.E.R. 117</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2025 Educational Tour Portfolio. Created as part of BSIT academic requirements.</p>
+                <p>This portfolio documents industry exposure and professional learning experiences.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const menuIcon = document.getElementById('menuIcon');
+        const closeIcon = document.getElementById('closeIcon');
+
+        mobileMenuBtn.addEventListener('click', function() {
+            mobileMenu.classList.toggle('active');
+            if (mobileMenu.classList.contains('active')) {
+                menuIcon.style.display = 'none';
+                closeIcon.style.display = 'block';
+            } else {
+                menuIcon.style.display = 'block';
+                closeIcon.style.display = 'none';
+            }
+        });
+
+        // Close mobile menu when clicking a link
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                mobileMenu.classList.remove('active');
+                menuIcon.style.display = 'block';
+                closeIcon.style.display = 'none';
+            });
+        });
+
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 20) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Timeline toggle function
+        function toggleTimeline(day) {
+            const details = document.getElementById('details-' + day);
+            const chevronDown = document.getElementById('chevron-' + day + '-down');
+            const chevronUp = document.getElementById('chevron-' + day + '-up');
+            
+            if (details.classList.contains('active')) {
+                details.classList.remove('active');
+                chevronDown.style.display = 'block';
+                chevronUp.style.display = 'none';
+            } else {
+                details.classList.add('active');
+                chevronDown.style.display = 'none';
+                chevronUp.style.display = 'block';
+            }
+        }
+
+        // Smooth scrolling for all links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
